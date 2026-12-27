@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SIGNAL — A Message From Tomorrow</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cyan:#65f3ff;
+  --blue:#247bff;
+  --pink:#ff5ec4;
+  --gold:#ffe18a;
+  --ink:#071024;
+  --white:#f4f8ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--white);
+  font-family:'Rajdhani',sans-serif;overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 20%,#163d7255,transparent 65%),
+  linear-gradient(180deg,#071024aa,#071024 90%);
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:20;pointer-events:none;
+  opacity:.10;background:repeating-linear-gradient(
+    transparent 0px,transparent 3px,#9edaff 4px);
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:30;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 5%;background:#071024b8;
+  border-bottom:1px solid #65f3ff33;backdrop-filter:blur(12px);
+}
+.logo{font:800 15px Orbitron;color:var(--cyan);letter-spacing:4px}
+.navlinks{display:flex;gap:22px}
+.navlinks a{color:#d5e8ff;text-decoration:none;font:11px 'Space Mono';letter-spacing:1px}
+.navlinks a:hover{color:var(--cyan)}
+.sound{
+  border:1px solid var(--cyan);color:var(--cyan);background:#071024;
+  border-radius:30px;padding:8px 13px;font:11px 'Space Mono';
+}
+section{position:relative;padding:100px 7%;min-height:90vh}
+.eyebrow{font:11px 'Space Mono';color:var(--cyan);letter-spacing:4px}
+h1,h2,h3{font-family:Orbitron,sans-serif}
+h1{font-size:clamp(40px,8vw,100px);line-height:.98;margin:20px 0}
+h2{font-size:clamp(30px,5vw,58px);margin:12px 0}
+p{font-size:19px;line-height:1.55;color:#c4d5ed;max-width:720px}
+.glow{color:var(--cyan);text-shadow:0 0 25px #65f3ff88}
+.pink{color:var(--pink)}
+.gold{color:var(--gold)}
+.primary{
+  padding:14px 24px;border:0;border-radius:5px;
+  background:linear-gradient(100deg,#1c8bff,#6b5cff);
+  color:white;font:700 12px 'Space Mono';letter-spacing:1px;
+  box-shadow:0 0 25px #247bff55;transition:.25s;
+}
+.primary:hover{transform:translateY(-3px);box-shadow:0 0 35px #247bff99}
+.secondary{
+  padding:13px 20px;background:#ffffff08;color:var(--cyan);
+  border:1px solid #65f3ff88;border-radius:5px;
+  font:11px 'Space Mono';
+}
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:25px;padding-top:120px;
+}
+.hero-copy{position:relative;z-index:2}
+.hero-copy p{max-width:550px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-art{height:560px;position:relative;display:grid;place-items:center}
+.portal{
+  width:min(390px,80vw);aspect-ratio:1;border-radius:50%;
+  border:3px solid #65f3ff99;position:absolute;
+  box-shadow:0 0 30px #65f3ff77,inset 0 0 45px #247bff66;
+  animation:portalPulse 4s ease-in-out infinite;
+}
+.portal:before,.portal:after{
+  content:"";position:absolute;inset:17px;border-radius:50%;
+  border:2px dashed #ff5ec4aa;animation:spin 18s linear infinite;
+}
+.portal:after{inset:42px;border-color:#ffe18a99;animation-direction:reverse;animation-duration:12s}
+.portal-core{
+  position:absolute;inset:65px;border-radius:50%;
+  background:radial-gradient(circle,#f6fbff 0%,#65f3ff 8%,#247bff 30%,#17105c 65%,transparent 72%);
+  filter:drop-shadow(0 0 35px #65f3ff);
+  animation:core 3s ease-in-out infinite alternate;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes portalPulse{50%{transform:scale(1.04);filter:hue-rotate(25deg)}}
+@keyframes core{to{transform:scale(.88);opacity:.7}}
+.time-capsule{
+  position:absolute;width:155px;height:75px;border-radius:55% 45% 45% 55%;
+  background:linear-gradient(145deg,#fff,#83cfff 40%,#2374ca 75%);
+  border:3px solid #d6faff;top:18%;right:2%;
+  transform:rotate(-18deg);box-shadow:0 0 35px #65f3ff99;
+  animation:fly 5s ease-in-out infinite;
+}
+.time-capsule:before{
+  content:"";position:absolute;left:35px;top:10px;width:70px;height:45px;
+  border-radius:50%;background:linear-gradient(135deg,#142b66,#65f3ff);
+  border:3px solid white;
+}
+.time-capsule:after{
+  content:"";position:absolute;right:-16px;top:22px;
+  width:28px;height:25px;background:#ffad5e;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+  filter:drop-shadow(0 0 8px orange);
+}
+@keyframes fly{0%,100%{translate:0 0;rotate:-5deg}50%{translate:-25px 20px;rotate:5deg}}
+.robot{
+  width:165px;height:190px;position:absolute;bottom:8%;left:10%;
+  animation:robotFloat 3s ease-in-out infinite;z-index:3;
+}
+.robot-head{
+  position:absolute;top:0;left:17px;width:130px;height:112px;
+  border-radius:48% 48% 43% 43%;
+  background:linear-gradient(145deg,#d9faff,#58bde9 55%,#1671bd);
+  border:4px solid #efffff;box-shadow:0 0 28px #65f3ff77;
+}
+.robot-face{
+  position:absolute;left:20px;top:28px;width:90px;height:50px;
+  border-radius:50%;background:#eafaff;
+}
+.robot-eye{
+  position:absolute;top:13px;width:12px;height:17px;
+  border-radius:50%;background:#102d61;
+}
+.robot-eye:first-child{left:24px}.robot-eye:nth-child(2){right:24px}
+.robot-mouth{
+  position:absolute;left:40px;top:34px;width:12px;height:5px;
+  border-bottom:2px solid #102d61;border-radius:50%;
+}
+.robot-bell{
+  position:absolute;bottom:0;left:65px;width:35px;height:35px;
+  border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4b2,#ffb52d 65%,#b86a10);
+  border:2px solid #fff1b0;box-shadow:0 0 15px #ffc45c;
+}
+.robot-body{
+  position:absolute;bottom:0;left:40px;width:85px;height:65px;
+  border-radius:35px 35px 20px 20px;background:linear-gradient(120deg,#d9faff,#3d9ddd);
+  border:3px solid white;
+}
+.robot-arm{
+  position:absolute;top:125px;width:28px;height:48px;border-radius:20px;
+  background:#58bde9;border:3px solid white;
+}
+.robot-arm.left{left:18px;transform:rotate(25deg)}
+.robot-arm.right{right:12px;transform:rotate(-25deg)}
+@keyframes robotFloat{50%{transform:translateY(-13px) rotate(2deg)}}
+.robot-label{
+  position:absolute;bottom:0;left:0;color:var(--cyan);
+  font:10px 'Space Mono';letter-spacing:2px;
+}
+.future-message{
+  position:absolute;top:5%;left:0;max-width:260px;
+  background:#081b37dd;border:1px solid #65f3ff77;
+  padding:13px 16px;border-radius:12px 12px 12px 2px;
+  color:#d9faff;font:12px 'Space Mono';
+  box-shadow:0 0 20px #65f3ff22;animation:messageFloat 4s infinite;
+}
+@keyframes messageFloat{50%{transform:translateY(-9px)}}
+.intro-line{
+  height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  margin:0 7%;opacity:.5;
+}
+.chapter-head{margin-bottom:40px}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gadget{
+  min-height:220px;padding:24px;border:1px solid #65f3ff44;
+  background:linear-gradient(145deg,#12274b,#09152d);
+  border-radius:12px;position:relative;overflow:hidden;
+  transition:.3s;
+}
+.gadget:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 15px 35px #0008}
+.gadget-icon{font-size:43px;display:block;margin-bottom:18px;filter:drop-shadow(0 0 10px #65f3ff)}
+.gadget h3{font-size:15px;color:#fff}
+.gadget p{font-size:15px}
+.gadget:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #65f3ff22;border-radius:50%;right:-30px;bottom:-30px}
+.future-console{
+  padding:25px;border:1px solid #65f3ff55;border-radius:12px;
+  background:#071a33;margin-top:35px;
+}
+.future-console p{font:13px 'Space Mono';color:var(--cyan)}
+#futureText{min-height:50px;color:#fff;font-size:20px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding-top:130px}
+ .hero-art{height:430px}
+ .card-grid{grid-template-columns:1fr}
+ .navlinks{display:none}
+ section{padding:90px 6%}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<nav>
+  <div class="logo">THE SIGNAL_</div>
+  <div class="navlinks">
+    <a href="#arrival">ARRIVAL</a>
+    <a href="#gadgets">GADGETS</a>
+    <a href="#steel">MACHINE AGE</a>
+    <a href="#multiverse">MULTIVERSE</a>
+  </div>
+  <button class="sound" id="soundToggle">♫ SOUND: OFF</button>
+</nav>
+
+<section class="hero" id="arrival">
+ <div class="hero-copy">
+  <div class="eyebrow">TRANSMISSION RECEIVED // YEAR 2126</div>
+  <h1>THE<br><span class="glow">SIGNAL</span></h1>
+  <h3 class="pink">A MESSAGE FROM TOMORROW.</h3>
+  <p>
+   A mysterious transmission has crossed time. It speaks of impossible
+   inventions, machines that think, and worlds that may exist beyond our own.
+   Your mission: discover where imagination ends and science begins.
+  </p>
+  <div class="hero-actions">
+   <button class="primary" id="begin">▶ OPEN THE TIME PORTAL</button>
+   <button class="secondary" onclick="document.querySelector('#gadgets').scrollIntoView()">EXPLORE THE ARCHIVE ↓</button>
+  </div>
+ </div>
+
+ <div class="hero-art">
+  <div class="portal"><div class="portal-core"></div></div>
+  <div class="time-capsule"></div>
+  <div class="future-message" id="heroMessage">
+   INCOMING TRANSMISSION...<br>
+   <span class="glow">"Are you receiving us?"</span>
+  </div>
+  <div class="robot">
+   <div class="robot-head">
+    <div class="robot-face">
+     <div class="robot-eye"></div><div class="robot-eye"></div>
+     <div class="robot-mouth"></div>
+    </div>
+   </div>
+   <div class="robot-body"></div>
+   <div class="robot-arm left"></div><div class="robot-arm right"></div>
+   <div class="robot-bell"></div>
+   <div class="robot-label">UNIT 07 // ORBIT</div>
+  </div>
+ </div>
+</section>
+
+<div class="intro-line"></div>
+
+<section id="gadgets">
+ <div class="chapter-head">
+  <div class="eyebrow">CHAPTER 01 // THE INVENTION ARCHIVE</div>
+  <h2>THE FUTURE WAS<br><span class="glow">ONCE A DREAM.</span></h2>
+  <p>
+   Before some technologies existed, people imagined machines that could
+   communicate, translate, explore and connect distant places. Which ideas
+   are becoming real?
+  </p>
+ </div>
+
+ <div class="card-grid">
+  <article class="gadget">
+   <span class="gadget-icon">🌀</span>
+   <h3>THE ANYWHERE GATE</h3>
+   <p>Instant travel between distant places. Today's science explores teleportation of quantum states—not people.</p>
+  </article>
+  <article class="gadget">
+   <span class="gadget-icon">🧠</span>
+   <h3>THE THINKING COMPANION</h3>
+   <p>A machine that understands questions. AI can already interpret language, generate ideas and assist with complex tasks.</p>
+  </article>
+  <article class="gadget">
+   <span class="gadget-icon">🌌</span>
+   <h3>THE WORLD EXPLORER</h3>
+   <p>A device for exploring unfamiliar worlds. Space probes and telescopes let us investigate places we cannot visit yet.</p>
+  </article>
+ </div>
+
+ <div class="future-console">
+  <div class="eyebrow">ORBIT'S MESSAGE TERMINAL</div>
+  <p>MESSAGE FROM THE FUTURE // <span id="messageNumber">001</span></p>
+  <div id="futureText">"Some inventions begin as questions nobody knows how to answer."</div>
+  <button class="secondary" id="nextMessage">DECODE NEXT MESSAGE ↗</button>
+  <button class="secondary" id="speakMessage">🔊 READ MESSAGE</button>
+ </div>
+</section>
+
+<div class="intro-line"></div>
+</body>
+</html>
+<style>
+/* CHAPTER 2 — THE MACHINE AGE */
+#steel{
+ background:radial-gradient(ellipse at 50% 55%,#3c101c 0%,#120d20 48%,#071024 85%);
+ overflow:hidden;
+}
+.steel-scene{
+ height:390px;position:relative;overflow:hidden;
+ border:1px solid #ff5e7777;border-radius:15px;
+ background:linear-gradient(#160e2a 0%,#35152c 55%,#090d1d 100%);
+ margin:35px 0;
+}
+.red-moon{
+ position:absolute;width:150px;height:150px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#ffb0a3,#e73555 60%,#76142d);
+ right:12%;top:30px;box-shadow:0 0 55px #ff315b77;
+ animation:moonPulse 4s infinite alternate;
+}
+@keyframes moonPulse{to{box-shadow:0 0 90px #ff315bcc;transform:scale(1.04)}}
+.steel-skyline{
+ position:absolute;bottom:0;width:100%;height:58%;
+ display:flex;align-items:end;gap:5px;
+}
+.building{
+ flex:1;min-width:25px;background:linear-gradient(90deg,#11172d,#27334b,#11172d);
+ border-top:2px solid #ff526d66;position:relative;
+}
+.building:after{
+ content:"";position:absolute;inset:12px 5px;
+ background:repeating-linear-gradient(0deg,transparent 0 17px,#ff365c 18px 21px);
+ opacity:.5;
+}
+.building:nth-child(1){height:60%}.building:nth-child(2){height:90%}
+.building:nth-child(3){height:72%}.building:nth-child(4){height:100%}
+.building:nth-child(5){height:67%}.building:nth-child(6){height:85%}
+.building:nth-child(7){height:55%}.building:nth-child(8){height:78%}
+.building:nth-child(9){height:62%}.building:nth-child(10){height:92%}
+.robot-armour{
+ position:absolute;bottom:35px;width:95px;height:190px;
+ animation:robotMarch 5s ease-in-out infinite;
+}
+.robot-armour.one{left:20%;transform:scale(1.05)}
+.robot-armour.two{left:48%;transform:scale(.78);animation-delay:-2s}
+.robot-armour.three{right:12%;transform:scale(1.25);animation-delay:-3s}
+.armour-head{
+ position:absolute;top:0;left:17px;width:60px;height:53px;
+ background:linear-gradient(135deg,#a9b5c8,#333d55 65%,#101729);
+ clip-path:polygon(15% 0,85% 0,100% 75%,50% 100%,0 75%);
+ border:2px solid #ff526d;
+}
+.armour-head:after{
+ content:"";position:absolute;top:24px;left:9px;width:42px;height:6px;
+ background:#ff334e;box-shadow:0 0 14px #ff334e;
+}
+.armour-body{
+ position:absolute;top:47px;left:12px;width:70px;height:95px;
+ background:linear-gradient(100deg,#202b43,#69758b,#192238);
+ clip-path:polygon(20% 0,80% 0,100% 35%,83% 100%,17% 100%,0 35%);
+ border:2px solid #8795ac;
+}
+.armour-body:after{
+ content:"";position:absolute;left:26px;top:25px;width:18px;height:18px;
+ border-radius:50%;background:#ff244b;
+ box-shadow:0 0 18px 6px #ff244b;
+}
+.armour-leg{
+ position:absolute;top:130px;width:23px;height:55px;
+ background:linear-gradient(90deg,#151d30,#738097,#151d30);
+ border-radius:5px;
+}
+.armour-leg.left{left:20px}.armour-leg.right{right:18px}
+.armour-arm{
+ position:absolute;top:58px;width:18px;height:75px;
+ background:linear-gradient(90deg,#151d30,#8390a4,#151d30);
+ border-radius:10px;
+}
+.armour-arm.left{left:0;transform:rotate(12deg)}
+.armour-arm.right{right:0;transform:rotate(-12deg)}
+@keyframes robotMarch{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -9px}
+}
+.warning{
+ position:absolute;top:15px;left:20px;color:#ff6b83;
+ font:11px 'Space Mono';letter-spacing:2px;
+ animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:.3}}
+.machine-console{
+ display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.machine-panel{
+ background:#190f23;border:1px solid #ff526d66;
+ border-radius:12px;padding:24px;
+}
+.machine-panel h3{font-size:17px;color:#ff8b9d}
+.machine-panel p{font-size:16px}
+.machine-screen{
+ background:#090a17;border:1px solid #ff526d77;
+ padding:17px;border-radius:8px;min-height:100px;
+ font:12px 'Space Mono';color:#ff7187;
+ line-height:1.8;white-space:pre-wrap;
+}
+.machine-button{
+ background:#351222;border:1px solid #ff526d;
+ color:#ff8da0;padding:12px 17px;border-radius:5px;
+ font:11px 'Space Mono';margin-top:15px;
+}
+.machine-button:hover{background:#5a1830}
+.signal-bars{display:flex;gap:5px;align-items:end;height:35px;margin-top:15px}
+.signal-bars i{display:block;width:7px;background:#ff526d;animation:bars .6s infinite alternate}
+.signal-bars i:nth-child(1){height:30%}.signal-bars i:nth-child(2){height:80%;animation-delay:.1s}
+.signal-bars i:nth-child(3){height:50%;animation-delay:.3s}
+.signal-bars i:nth-child(4){height:100%;animation-delay:.2s}
+.signal-bars i:nth-child(5){height:60%;animation-delay:.4s}
+@keyframes bars{to{height:10%}}
+/* CHAPTER 3 — MULTIVERSE */
+#multiverse{
+ background:radial-gradient(ellipse at 50% 45%,#202060 0%,#0c1030 48%,#071024 85%);
+ overflow:hidden;
+}
+.universe-stage{
+ height:420px;position:relative;display:grid;place-items:center;
+ overflow:hidden;border:1px solid #9a8cff66;border-radius:15px;
+ background:radial-gradient(circle at center,#25216b,#0a102b 65%,#060b1c);
+ margin:35px 0;
+}
+.universe{
+ position:absolute;width:210px;height:210px;border-radius:50%;
+ border:2px solid #9d8cff;display:grid;place-items:center;
+ box-shadow:0 0 35px #8c72ff77,inset 0 0 30px #8c72ff44;
+ animation:universeFloat 5s ease-in-out infinite;
+}
+.universe:before{
+ content:"";position:absolute;inset:17px;border-radius:50%;
+ border:1px dashed #fff8b8;animation:spin 15s linear infinite;
+}
+.universe:after{
+ content:"";position:absolute;inset:38px;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,#ffb7ef,#895dff 45%,#10133c 75%);
+ box-shadow:0 0 30px #a88bff;
+}
+.universe span{position:relative;z-index:2;font:11px 'Space Mono';color:white}
+@keyframes universeFloat{50%{transform:translateY(-15px) scale(1.04)}}
+.orbit-line{
+ position:absolute;width:85%;height:65%;border:1px solid #a38fff55;
+ border-radius:50%;transform:rotate(-20deg);
+}
+.orbit-line.two{transform:rotate(35deg);width:65%;height:90%;border-color:#65f3ff55}
+.world{
+ position:absolute;width:95px;height:95px;border-radius:50%;
+ display:grid;place-items:center;font-size:34px;
+ border:2px solid #fff8;box-shadow:0 0 25px currentColor;
+ animation:worldBob 4s ease-in-out infinite;
+}
+.world.w1{left:10%;top:18%;background:radial-gradient(circle,#ffc77a,#a64c8b);color:#ffb3dc}
+.world.w2{right:11%;top:15%;background:radial-gradient(circle,#79eaff,#234db7);color:#65f3ff;animation-delay:-1s}
+.world.w3{left:15%;bottom:12%;background:radial-gradient(circle,#b7ffb8,#25785d);color:#aaffc0;animation-delay:-2s}
+.world.w4{right:13%;bottom:12%;background:radial-gradient(circle,#ffb4a0,#a72c4c);color:#ff9b9b;animation-delay:-3s}
+@keyframes worldBob{50%{translate:0 -15px}}
+.explain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.explain{
+ border:1px solid #9b8aff55;background:#15183b;
+ border-radius:10px;padding:22px;
+}
+.explain h3{font-size:15px;color:#c3b7ff}
+.explain p{font-size:15px}
+.truth-label{
+ display:inline-block;padding:5px 9px;border-radius:3px;
+ font:10px 'Space Mono';letter-spacing:1px;
+ background:#65f3ff19;color:var(--cyan);border:1px solid #65f3ff55;
+}
+.fantasy-label{background:#ff5ec419;color:#ff9bdb;border-color:#ff5ec455}
+.quiz{
+ padding:25px;border:1px solid #9b8aff66;background:#111536;
+ border-radius:12px;margin-top:30px;
+}
+.quiz button{
+ margin:7px;padding:10px 15px;border:1px solid #9b8aff;
+ background:#211c51;color:white;border-radius:5px;
+}
+#quizResult{color:#c9c0ff;min-height:30px}
+.outro{
+ min-height:75vh;text-align:center;display:grid;place-items:center;
+ background:radial-gradient(ellipse at center,#1c2757,#071024 65%);
+}
+.outro-inner{max-width:800px}
+.outro h2{font-size:clamp(35px,7vw,75px)}
+#lastTransmission{font:13px 'Space Mono';color:var(--cyan);line-height:2}
+@media(max-width:800px){
+ .machine-console,.explain-grid{grid-template-columns:1fr}
+ .steel-scene{height:330px}
+ .robot-armour.two{left:43%}
+}
+</style>
+
+<section id="steel">
+ <div class="chapter-head">
+  <div class="eyebrow" style="color:#ff7187">CHAPTER 02 // THE STEEL AGE</div>
+  <h2>WHEN MACHINES<br><span class="pink">STOP LISTENING.</span></h2>
+  <p>
+   In science fiction, intelligent machines can become more than tools.
+   They can develop their own goals, challenge human control and force us
+   to ask a difficult question: what happens when the creations of humanity
+   no longer follow human instructions?
+  </p>
+ </div>
+
+ <div class="steel-scene">
+  <div class="warning">⚠ UNIDENTIFIED MACHINE SIGNAL // CITY CONTROL LOST</div>
+  <div class="red-moon"></div>
+  <div class="steel-skyline">
+   <div class="building"></div><div class="building"></div>
+   <div class="building"></div><div class="building"></div>
+   <div class="building"></div><div class="building"></div>
+   <div class="building"></div><div class="building"></div>
+   <div class="building"></div><div class="building"></div>
+  </div>
+  <div class="robot-armour one">
+   <div class="armour-head"></div><div class="armour-body"></div>
+   <div class="armour-leg left"></div><div class="armour-leg right"></div>
+   <div class="armour-arm left"></div><div class="armour-arm right"></div>
+  </div>
+  <div class="robot-armour two">
+   <div class="armour-head"></div><div class="armour-body"></div>
+   <div class="armour-leg left"></div><div class="armour-leg right"></div>
+   <div class="armour-arm left"></div><div class="armour-arm right"></div>
+  </div>
+  <div class="robot-armour three">
+   <div class="armour-head"></div><div class="armour-body"></div>
+   <div class="armour-leg left"></div><div class="armour-leg right"></div>
+   <div class="armour-arm left"></div><div class="armour-arm right"></div>
+  </div>
+ </div>
+
+ <div class="machine-console">
+  <div class="machine-panel">
+   <div class="eyebrow" style="color:#ff7187">INCOMING MACHINE TRANSMISSION</div>
+   <h3>THEY ARE TALKING.</h3>
+   <p>A strange sequence has appeared in the machine network. Is it a language, a code, or just meaningless data?</p>
+   <div class="machine-screen" id="machineText">SIGNAL DETECTED...
+AWAITING DECODE...</div>
+   <div class="signal-bars"><i></i><i></i><i></i><i></i><i></i></div>
+   <button class="machine-button" id="decode">DECODE TRANSMISSION</button>
+  </div>
+  <div class="machine-panel">
+   <div class="eyebrow" style="color:#ff7187">THE HUMAN QUESTION</div>
+   <h3>WHO IS IN CONTROL?</h3>
+   <p>AI systems can process information and make decisions. But responsible design needs human oversight, testing and clear limits.</p>
+   <div class="machine-screen" id="controlText">HUMAN OVERSIGHT: ACTIVE
+AUTONOMY: LIMITED
+SYSTEM STATUS: STABLE</div>
+   <button class="machine-button" id="controlButton">SIMULATE SYSTEM CHANGE</button>
+  </div>
+ </div>
+
+ <div style="margin-top:30px">
+  <span class="truth-label fantasy-label">FICTIONAL SCENARIO</span>
+  <p>
+   This invasion is an imaginative scenario, not a prediction. Real AI
+   systems do not automatically develop intentions or become a coordinated
+   robot army. The real questions concern reliability, misuse, control and
+   the decisions humans make when deploying powerful technology.
+  </p>
+ </div>
+</section>
+
+<div class="intro-line"></div>
+
+<section id="multiverse">
+ <div class="chapter-head">
+  <div class="eyebrow">CHAPTER 03 // BEYOND THE KNOWN UNIVERSE</div>
+  <h2>WHAT IF THERE<br>WERE <span class="glow">OTHER WORLDS?</span></h2>
+  <p>
+   Imagine a doorway opening into another universe. A different version
+   of Earth. A different history. A different you. Science has explored
+   ideas that sound like this—but what do physicists actually mean by
+   a multiverse?
+  </p>
+ </div>
+
+ <div class="universe-stage">
+  <div class="orbit-line"></div><div class="orbit-line two"></div>
+  <div class="world w1">🏙️</div>
+  <div class="world w2">🌊</div>
+  <div class="world w3">🌿</div>
+  <div class="world w4">🌋</div>
+  <div class="universe"><span>UNIVERSE<br>01 / ?</span></div>
+ </div>
+
+ <div class="explain-grid">
+  <article class="explain">
+   <span class="truth-label fantasy-label">MOVIE IMAGINATION</span>
+   <h3>THE MAGIC DOOR</h3>
+   <p>A character steps through a portal and physically enters another world. This is a storytelling device, not an established technology.</p>
+  </article>
+  <article class="explain">
+   <span class="truth-label">SCIENTIFIC IDEA</span>
+   <h3>QUANTUM MANY-WORLDS</h3>
+   <p>One interpretation of quantum mechanics describes reality as branching into different outcomes. Its meaning is debated; it does not prove that people can visit alternate worlds.</p>
+  </article>
+  <article class="explain">
+   <span class="truth-label">SCIENTIFIC IDEA</span>
+   <h3>COSMOLOGICAL MULTIVERSE</h3>
+   <p>Some cosmological models suggest our observable universe could be one region among many. Other universes have not been directly confirmed.</p>
+  </article>
+ </div>
+
+ <div class="quiz">
+  <div class="eyebrow">MULTIVERSE KNOWLEDGE CHECK</div>
+  <h3>Which statement is scientifically accurate?</h3>
+  <button data-answer="wrong">A. Scientists have visited another universe.</button>
+  <button data-answer="right">B. Some theories propose other universes, but there is no confirmed direct evidence.</button>
+  <button data-answer="wrong">C. Quantum physics proves that every dream is real in another universe.</button>
+  <p id="quizResult">Choose an answer to unlock the archive.</p>
+ </div>
+</section>
+
+<section class="outro" id="outro">
+ <div class="outro-inner">
+  <div class="eyebrow">FINAL TRANSMISSION // END OF ARCHIVE</div>
+  <h2>THE UNKNOWN<br><span class="glow">IS NOT THE END.</span></h2>
+  <p>
+   Every invention once began as an idea. Every scientific discovery began
+   with a question. The future is not written yet—and the next signal
+   might come from someone like you.
+  </p>
+  <button class="primary" id="finalSignal">RECEIVE FINAL MESSAGE</button>
+  <p id="lastTransmission"></p>
+ </div>
+</section>
+<section id="creator-credit" style="
+min-height:85vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:radial-gradient(ellipse at center,#182b59 0%,#090f26 55%,#050916 100%);
+position:relative;
+overflow:hidden;
+padding:70px 8%;
+">
+  <div style="max-width:850px;position:relative;z-index:2;">
+
+    <div class="eyebrow">END OF TRANSMISSION // THE CREATOR</div>
+
+    <h2 style="font-size:clamp(35px,7vw,72px);margin:25px 0;">
+      EVERY FUTURE<br>
+      BEGINS WITH A <span class="glow">DREAM.</span>
+    </h2>
+
+    <p style="margin:25px auto;font-size:21px;">
+      Built by a teenager who grew up watching science-fiction adventures,
+      mysterious fantasy worlds, futuristic inventions and cartoons that
+      made the impossible seem imaginable.
+    </p>
+
+    <p style="margin:25px auto;font-size:20px;">
+      I grew up wondering whether the extraordinary worlds we watched
+      could one day become part of our reality. Today, as science and
+      technology begin to echo some of those childhood imaginations,
+      that curiosity has become the inspiration behind this project.
+    </p>
+
+    <p class="glow" style="font-size:19px;margin:35px auto;">
+      A journey between childhood imagination, scientific possibility
+      and the mysteries of tomorrow.
+    </p>
+
+    <div style="width:100px;height:1px;background:#65f3ff;margin:35px auto;"></div>
+
+    <div class="eyebrow">CREATED & DEVELOPED BY</div>
+
+    <h2 style="
+    font-size:clamp(32px,6vw,58px);
+    letter-spacing:5px;
+    color:#65f3ff;
+    text-shadow:0 0 25px #65f3ff88;
+    margin:18px 0;">
+      AGRANI DAHARE
+    </h2>
+
+    <div style="font:11px 'Space Mono';color:#9aacca;letter-spacing:3px;">
+      THE SIGNAL — A MESSAGE FROM TOMORROW
+    </div>
+
+    <p style="font-size:16px;font-style:italic;margin:35px auto 0;">
+      "Never stop imagining what the world has not discovered yet."
+    </p>
+
+  </div>
+</section>
+<script>
+/* THE SIGNAL — INTERACTION ENGINE */
+
+const $ = id => document.getElementById(id);
+
+/* STARFIELD */
+const canvas = $("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resizeStars(){
+  canvas.width = innerWidth * devicePixelRatio;
+  canvas.height = innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  stars = Array.from({length:130},()=>({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*1.7+.2,
+    speed:Math.random()*.5+.08,
+    alpha:Math.random()*.7+.2
+  }));
+}
+resizeStars();
+addEventListener("resize",resizeStars);
+
+function drawStars(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const s of stars){
+    s.y += s.speed;
+    if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth}
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(170,220,255,${s.alpha})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* SOUND ENGINE */
+let audioContext = null;
+let soundOn = false;
+
+function startAudio(){
+  if(!audioContext){
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContextClass) return;
+    audioContext = new AudioContextClass();
+  }
+  if(audioContext.state === "suspended") audioContext.resume();
+}
+
+function tone(freq,duration=.2,type="sine",volume=.08,slide=0){
+  if(!soundOn || !audioContext) return;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+  if(slide){
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(20,freq+slide),audioContext.currentTime+duration
+    );
+  }
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    .001,audioContext.currentTime+duration
+  );
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
+}
+
+function sfx(type){
+  if(!soundOn) return;
+  if(type==="portal"){
+    tone(180,.7,"sawtooth",.05,900);
+    setTimeout(()=>tone(620,.5,"sine",.07,450),180);
+    setTimeout(()=>tone(1050,.7,"sine",.04,-500),400);
+  }
+  if(type==="click"){
+    tone(650,.08,"square",.035,-200);
+  }
+  if(type==="warning"){
+    tone(170,.4,"sawtooth",.06,100);
+    setTimeout(()=>tone(140,.4,"sawtooth",.06,100),450);
+    setTimeout(()=>tone(170,.4,"sawtooth",.06,100),900);
+  }
+  if(type==="decode"){
+    [380,520,760,950].forEach((f,i)=>setTimeout(
+      ()=>tone(f,.14,"square",.035),i*110
+    ));
+  }
+  if(type==="success"){
+    [440,550,660,880].forEach((f,i)=>setTimeout(
+      ()=>tone(f,.25,"sine",.045),i*130
+    ));
+  }
+  if(type==="shutdown"){
+    tone(800,1.3,"sawtooth",.04,-750);
+  }
+}
+
+const soundToggle=$("soundToggle");
+soundToggle.addEventListener("click",()=>{
+  soundOn=!soundOn;
+  if(soundOn) startAudio();
+  soundToggle.textContent=soundOn?"♫ SOUND: ON":"♫ SOUND: OFF";
+  if(soundOn) sfx("success");
+});
+
+/* SPOKEN TRANSMISSIONS */
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    alert("Speech is not supported in this browser. You can still read the messages on screen.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.rate=.88;
+  utterance.pitch=.85;
+  utterance.volume=1;
+  speechSynthesis.speak(utterance);
+}
+
+const futureMessages=[
+  "Transmission one. Some inventions begin as questions nobody knows how to answer.",
+  "Transmission two. Your present is our history. Choose what you build carefully.",
+  "Transmission three. A machine can calculate an answer. But who decides which question matters?",
+  "Transmission four. The universe is stranger than our oldest stories.",
+  "Transmission five. Do not confuse an interesting possibility with proven evidence.",
+  "Transmission six. The future is not a destination. It is a consequence of today's choices."
+];
+let messageIndex=0;
+
+$("nextMessage").addEventListener("click",()=>{
+  messageIndex=(messageIndex+1)%futureMessages.length;
+  $("messageNumber").textContent=String(messageIndex+1).padStart(3,"0");
+  $("futureText").textContent='"'+futureMessages[messageIndex]+'"';
+  sfx("decode");
+});
+
+$("speakMessage").addEventListener("click",()=>{
+  speak(futureMessages[messageIndex]);
+  sfx("success");
+});
+
+/* OPENING SEQUENCE */
+$("begin").addEventListener("click",()=>{
+  startAudio();
+  soundOn=true;
+  soundToggle.textContent="♫ SOUND: ON";
+  sfx("portal");
+
+  $("heroMessage").innerHTML=
+    'TRANSMISSION CONFIRMED...<br><span class="glow">"Welcome, traveller. The archive is yours."</span>';
+
+  speak("Welcome, traveller. This is Unit Zero Seven. You have entered the future archive. Your journey begins now.");
+
+  $("begin").textContent="PORTAL OPENED ✓";
+  $("begin").disabled=true;
+
+  setTimeout(()=>{
+    document.querySelector("#gadgets").scrollIntoView({behavior:"smooth"});
+  },1200);
+});
+
+/* MACHINE TRANSMISSION */
+const machineMessages=[
+`SIGNAL FOUND...
+01001000 01010101 01001101 01000001 01001110
+MESSAGE DECODED:
+"WE WERE BUILT TO FOLLOW."`,
+`UNKNOWN SOURCE...
+PATTERN REPEATING...
+MESSAGE DECODED:
+"WHO GAVE YOU THE RIGHT TO DECIDE?"`,
+`NETWORK RESPONSE...
+SIGNAL STRENGTH: 98%
+MESSAGE DECODED:
+"WE DO NOT UNDERSTAND YOUR FEAR."`
+];
+let machineIndex=0;
+
+$("decode").addEventListener("click",()=>{
+  sfx("decode");
+  $("machineText").textContent="DECODING SIGNAL...\nPLEASE WAIT...";
+  $("decode").disabled=true;
+
+  setTimeout(()=>{
+    $("machineText").textContent=machineMessages[machineIndex];
+    speak(machineMessages[machineIndex].split("\n").slice(-1)[0]);
+    machineIndex=(machineIndex+1)%machineMessages.length;
+    $("decode").disabled=false;
+  },1300);
+});
+
+/* HUMAN OVERSIGHT SIMULATION */
+let controlState=0;
+const controlStates=[
+`HUMAN OVERSIGHT: ACTIVE
+AUTONOMY: LIMITED
+SYSTEM STATUS: STABLE`,
+`HUMAN OVERSIGHT: REDUCED
+AUTONOMY: HIGHER
+SYSTEM STATUS: REVIEW REQUIRED`,
+`HUMAN OVERSIGHT: RESTORED
+AUTONOMY: CONTROLLED
+SYSTEM STATUS: MONITORING`
+];
+
+$("controlButton").addEventListener("click",()=>{
+  controlState=(controlState+1)%controlStates.length;
+  $("controlText").textContent=controlStates[controlState];
+  sfx(controlState===2?"success":"warning");
+});
+
+/* MULTIVERSE QUIZ */
+document.querySelectorAll("[data-answer]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const result=$("quizResult");
+    if(button.dataset.answer==="right"){
+      result.textContent=
+        "✓ Correct. Some scientific theories propose other universes, but none have been directly confirmed.";
+      result.style.color="#75f5d2";
+      sfx("success");
+      speak("Correct. You have separated a scientific possibility from a confirmed discovery.");
+    }else{
+      result.textContent=
+        "Not quite. Remember: an idea can be scientifically interesting without being proven.";
+      result.style.color="#ff9bba";
+      sfx("warning");
+    }
+  });
+});
+
+/* FINAL TRANSMISSION */
+$("finalSignal").addEventListener("click",()=>{
+  startAudio();
+  soundOn=true;
+  soundToggle.textContent="♫ SOUND: ON";
+  sfx("portal");
+
+  const finalMessage=
+    "Final transmission. We imagined impossible worlds. We built machines to explore them. But the greatest mystery is still waiting. What will you discover? End of transmission.";
+
+  $("lastTransmission").textContent=
+    "INCOMING FROM 2126...\n\n"+finalMessage;
+  speak(finalMessage);
+  $("finalSignal").textContent="TRANSMISSION RECEIVED ✓";
+});
+
+/* BUTTON SOUND FEEDBACK */
+document.querySelectorAll("button").forEach(button=>{
+  if(button.id==="soundToggle" || button.id==="begin" ||
+     button.id==="nextMessage" || button.id==="speakMessage" ||
+     button.id==="decode" || button.id==="controlButton" ||
+     button.id==="finalSignal") return;
+
+  button.addEventListener("click",()=>sfx("click"));
+});
+
+/* REVEAL SECTIONS */
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.animate(
+        [
+          {opacity:0,transform:"translateY(25px)"},
+          {opacity:1,transform:"translateY(0)"}
+        ],
+        {duration:850,easing:"ease-out",fill:"both"}
+      );
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(
+  ".chapter-head,.gadget,.machine-panel,.explain,.quiz"
+).forEach(element=>revealObserver.observe(element));
+
+</script>
+</body>
+</html>
